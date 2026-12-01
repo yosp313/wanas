@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   LuArrowDown, LuArrowLeft, LuArrowRight, LuArrowUpRight,
-  LuCheck, LuChevronLeft, LuChevronRight, LuPanelsTopLeft,
+  LuBriefcaseBusiness, LuCake, LuCalendarHeart, LuCheck, LuChevronLeft,
+  LuChevronRight, LuEllipsis, LuFilePenLine, LuGem, LuHeart, LuPanelsTopLeft,
   LuSparkles, LuUtensils, LuWallet,
 } from "react-icons/lu";
 import { FieldError } from "@/components/forms/field-validation";
@@ -16,6 +17,17 @@ import { PaletteEditor } from "./PaletteEditor";
 import { catalog, catalogLabel, type Locale } from "@/lib/catalog/catalog";
 import { emptyDraft, type PlannerDraft } from "@/lib/planner/types";
 import styles from "./planner.module.css";
+
+const eventTypeIcons: Partial<Record<string, typeof LuHeart>> = {
+  wedding: LuHeart,
+  "katb-el-ketab": LuFilePenLine,
+  engagement: LuGem,
+  birthday: LuCake,
+  anniversary: LuCalendarHeart,
+  "private-dinner": LuUtensils,
+  corporate: LuBriefcaseBusiness,
+  other: LuEllipsis,
+};
 
 const curationColors = [
   { hex: "#c2652a", en: "Warm terracotta", ar: "تيراكوتا دافئة" },
@@ -599,18 +611,24 @@ export function Planner({ locale }: { locale: Locale }) {
                     <h2>{ar ? "اختاروا نوع المناسبة" : "Select event type"}</h2>
                   </div>
                   <div className={styles.eventGrid} role="group" aria-label={t.eventType} {...fieldProps("eventType")} tabIndex={-1}>
-                    {catalog.eventTypes.map((option) => (
-                      <button
-                        type="button"
-                        key={option.id}
-                        onClick={() => update("eventType", option.id)}
-                        aria-pressed={draft.eventType === option.id}
-                        className={styles.eventCard}
-                      >
-                        {option.labels[locale]}
-                        {draft.eventType === option.id && <LuCheck size={16} aria-hidden="true" />}
-                      </button>
-                    ))}
+                    {catalog.eventTypes.map((option) => {
+                      const Icon = eventTypeIcons[option.id] ?? LuEllipsis;
+                      return (
+                        <button
+                          type="button"
+                          key={option.id}
+                          onClick={() => update("eventType", option.id)}
+                          aria-pressed={draft.eventType === option.id}
+                          className={styles.eventCard}
+                        >
+                          <span className={styles.eventCardLabel}>
+                            <Icon size={16} aria-hidden="true" />
+                            {option.labels[locale]}
+                          </span>
+                          {draft.eventType === option.id && <LuCheck size={16} aria-hidden="true" />}
+                        </button>
+                      );
+                    })}
                   </div>
                   {fieldError("eventType")}
                   {draft.eventType === "other" && (

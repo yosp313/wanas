@@ -1,0 +1,7 @@
+.pattern > main {
+  --tile-width: min(3.8vw, 52px);
+  background-image: url("./mosaic-tile.png"), url("./mosaic-tile.png");
+  background-size: var(--tile-width) auto;
+  background-position: left top, right top;
+  background-repeat: repeat-y;
+}

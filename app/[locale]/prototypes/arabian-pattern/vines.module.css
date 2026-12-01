@@ -1,0 +1,30 @@
+.pattern > main :is([id="ceremonies"], [id="hospitality"]) {
+  position: relative;
+  isolation: isolate;
+}
+
+.pattern > main :is([id="ceremonies"], [id="hospitality"])::before,
+.pattern > main :is([id="ceremonies"], [id="hospitality"])::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inline-size: clamp(64px, 15vw, 170px);
+  aspect-ratio: 256 / 208;
+  background: url("./vines-corner.png") center / contain no-repeat;
+}
+
+.pattern > main :is([id="ceremonies"], [id="hospitality"])::before {
+  inset-block-start: 4px;
+  inset-inline-end: 0;
+}
+
+.pattern > main :is([id="ceremonies"], [id="hospitality"])::after {
+  inset-block-end: 4px;
+  inset-inline-start: 0;
+  rotate: 180deg;
+}
+
+.pattern:dir(rtl) > main :is([id="ceremonies"], [id="hospitality"])::before,
+.pattern:dir(rtl) > main :is([id="ceremonies"], [id="hospitality"])::after {
+  scale: -1 1;
+}

@@ -1096,6 +1096,11 @@ section.previewCard { padding: clamp(12px, 1.85vw, 24px); }
   text-align: start;
   cursor: pointer;
 }
+.eventCardLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .eventCard svg { flex: none; color: var(--accent); }
 .eventCard[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 

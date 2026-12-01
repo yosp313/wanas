@@ -1,0 +1,5 @@
+.pattern > main {
+  background-image: url("./star-tile.png");
+  background-size: 144px 120px;
+  background-position: center top;
+}

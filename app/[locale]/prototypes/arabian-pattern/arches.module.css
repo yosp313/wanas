@@ -1,0 +1,6 @@
+.pattern > main :is([id="ceremonies"], [id="hospitality"]) {
+  background-image: url("./arch-tile.png");
+  background-size: 56px 34px;
+  background-position: center 4px;
+  background-repeat: repeat-x;
+}
